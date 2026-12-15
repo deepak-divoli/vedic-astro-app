@@ -613,11 +613,14 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          name: document.getElementById("personName").value.trim(),
+          place: document.getElementById("placeSearch").value.trim(),
           dob: document.getElementById("dob").value,
           tob: document.getElementById("tob").value,
           lat: selectedPlace.lat,
           lon: selectedPlace.lon,
-          tz: selectedPlace.tz
+          tz: selectedPlace.tz,
+          lang
         })
       });
       const json = await res.json();
@@ -702,7 +705,12 @@
       const res = await fetch("/api/ai-reading", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chart: currentData.chart, lang })
+        body: JSON.stringify({
+          name: document.getElementById("personName").value.trim(),
+          place: document.getElementById("placeSearch").value.trim(),
+          chart: currentData.chart,
+          lang
+        })
       });
       const json = await res.json();
       box.textContent = json.ok ? json.reading : "Error: " + json.error;
@@ -717,7 +725,13 @@
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chart: currentData.chart, question: q, lang })
+        body: JSON.stringify({
+          name: document.getElementById("personName").value.trim(),
+          place: document.getElementById("placeSearch").value.trim(),
+          chart: currentData.chart,
+          question: q,
+          lang
+        })
       });
       const json = await res.json();
       box.textContent = json.ok ? json.answer : "Error: " + json.error;
