@@ -156,12 +156,12 @@
     }
     button.primary:hover { filter: brightness(1.06); }
 
-    /* Photon Location Dropdown */
+    /* Location Dropdown */
     .search-wrap { position: relative; }
     .suggestions {
-      position: absolute; top: calc(100% - 18px); left: 0; right: 0; z-index: 100;
+      position: absolute; top: 68px; left: 0; right: 0; z-index: 999;
       background: #fff; border: 1px solid var(--border); border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-height: 220px; overflow-y: auto;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16); max-height: 220px; overflow-y: auto;
     }
     .suggestion-item {
       padding: 9px 12px; cursor: pointer; font-size: 0.86rem; border-bottom: 1px solid #f4ece0;
@@ -490,6 +490,7 @@
     let currentData = null;
     let selectedPlace = { lat: 9.9312, lon: 76.2673, tz: 5.5 };
     let searchTimer = null;
+    let placeResolved = true;
 
     const SOUTH_INDIAN_SLOTS = [
       { r: 1, c: 1, idx: 11, en: "Pisces", ml: "മീനം" },
@@ -506,11 +507,51 @@
       { r: 2, c: 1, idx: 10, en: "Aquarius", ml: "കുംഭം" }
     ];
 
-    // --- Photon Location Autocomplete ---
+    // --- Photon Location Autocomplete + Nominatim Fallback ---
     const placeInput = document.getElementById("placeSearch");
     const suggestionsBox = document.getElementById("suggestions");
 
+    async function lookupPlace(q) {
+      try {
+        const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.features && data.features.length) return data.features;
+        }
+      } catch (err) {
+        console.warn("Photon search fallback:", err);
+      }
+
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=5`);
+        if (res.ok) {
+          const rows = await res.json();
+          return rows.map(r => ({
+            geometry: { coordinates: [parseFloat(r.lon), parseFloat(r.lat)] },
+            properties: {
+              name: r.display_name,
+              country: r.display_name.includes("India") ? "India" : ""
+            }
+          }));
+        }
+      } catch (err) {
+        console.error("Nominatim search error:", err);
+      }
+      return [];
+    }
+
+    function applyCoordinates(lat, lon, country) {
+      const tz = (country === "India" || (lat >= 6 && lat <= 37 && lon >= 68 && lon <= 98))
+        ? 5.5
+        : Math.round(lon / 15);
+      selectedPlace = { lat, lon, tz };
+      placeResolved = true;
+      document.getElementById("coordInfo").textContent =
+        `${lat.toFixed(4)}, ${lon.toFixed(4)} (UTC${tz >= 0 ? "+" : ""}${tz})`;
+    }
+
     placeInput.addEventListener("input", () => {
+      placeResolved = false;
       clearTimeout(searchTimer);
       const q = placeInput.value.trim();
       if (q.length < 3) {
@@ -519,41 +560,30 @@
       }
 
       searchTimer = setTimeout(async () => {
-        try {
-          const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6`);
-          const data = await res.json();
-          if (!data.features || !data.features.length) {
-            suggestionsBox.classList.add("hidden");
-            return;
-          }
-
-          suggestionsBox.innerHTML = data.features.map(f => {
-            const p = f.properties;
-            const label = [p.name, p.city, p.state, p.country].filter(Boolean).join(", ");
-            const [lon, lat] = f.geometry.coordinates;
-            const country = p.country || "";
-            return `<div class="suggestion-item" data-lat="${lat}" data-lon="${lon}" data-country="${country}">${label}</div>`;
-          }).join("");
-
-          suggestionsBox.classList.remove("hidden");
-        } catch (err) {
-          console.error("Photon search error:", err);
+        const features = await lookupPlace(q);
+        if (!features.length) {
+          suggestionsBox.classList.add("hidden");
+          return;
         }
-      }, 300);
+
+        suggestionsBox.innerHTML = features.map(f => {
+          const p = f.properties;
+          const label = [p.name, p.city, p.state, p.country].filter(Boolean).join(", ");
+          const [lon, lat] = f.geometry.coordinates;
+          const country = p.country || "";
+          return `<div class="suggestion-item" data-lat="${lat}" data-lon="${lon}" data-country="${country}">${label}</div>`;
+        }).join("");
+
+        suggestionsBox.classList.remove("hidden");
+      }, 250);
     });
 
     suggestionsBox.addEventListener("click", (e) => {
       const item = e.target.closest(".suggestion-item");
       if (!item) return;
 
-      const lat = parseFloat(item.dataset.lat);
-      const lon = parseFloat(item.dataset.lon);
-      const tz = item.dataset.country === "India" ? 5.5 : Math.round(lon / 15);
-
-      selectedPlace = { lat, lon, tz };
+      applyCoordinates(parseFloat(item.dataset.lat), parseFloat(item.dataset.lon), item.dataset.country);
       placeInput.value = item.textContent;
-      document.getElementById("coordInfo").textContent =
-        `${lat.toFixed(4)}, ${lon.toFixed(4)} (UTC${tz >= 0 ? "+" : ""}${tz})`;
       suggestionsBox.classList.add("hidden");
     });
 
@@ -609,12 +639,21 @@
 
     // --- Chart Calculation & Rendering ---
     async function fetchChart() {
+      const typedPlace = placeInput.value.trim();
+      if (!placeResolved && typedPlace.length >= 2) {
+        const features = await lookupPlace(typedPlace);
+        if (features.length) {
+          const [lon, lat] = features[0].geometry.coordinates;
+          applyCoordinates(lat, lon, features[0].properties.country || "");
+        }
+      }
+
       const res = await fetch("/api/chart", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: document.getElementById("personName").value.trim(),
-          place: document.getElementById("placeSearch").value.trim(),
+          place: typedPlace,
           dob: document.getElementById("dob").value,
           tob: document.getElementById("tob").value,
           lat: selectedPlace.lat,
