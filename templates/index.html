@@ -507,83 +507,61 @@
       { r: 2, c: 1, idx: 10, en: "Aquarius", ml: "കുംഭം" }
     ];
 
-    // --- Photon Location Autocomplete + Nominatim Fallback ---
+    // --- Location Autocomplete + Server Geocoding Fallback ---
     const placeInput = document.getElementById("placeSearch");
     const suggestionsBox = document.getElementById("suggestions");
 
     async function lookupPlace(q) {
       try {
-        const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.features && data.features.length) return data.features;
-        }
+        const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return data.results || [];
       } catch (err) {
-        console.warn("Photon search fallback:", err);
+        console.error("Geocode lookup error:", err);
+        return [];
       }
-
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=5`);
-        if (res.ok) {
-          const rows = await res.json();
-          return rows.map(r => ({
-            geometry: { coordinates: [parseFloat(r.lon), parseFloat(r.lat)] },
-            properties: {
-              name: r.display_name,
-              country: r.display_name.includes("India") ? "India" : ""
-            }
-          }));
-        }
-      } catch (err) {
-        console.error("Nominatim search error:", err);
-      }
-      return [];
     }
 
-    function applyCoordinates(lat, lon, country) {
-      const tz = (country === "India" || (lat >= 6 && lat <= 37 && lon >= 68 && lon <= 98))
-        ? 5.5
-        : Math.round(lon / 15);
-      selectedPlace = { lat, lon, tz };
+    function applyPlace(item) {
+      selectedPlace = { lat: item.lat, lon: item.lon, tz: item.tz };
       placeResolved = true;
       document.getElementById("coordInfo").textContent =
-        `${lat.toFixed(4)}, ${lon.toFixed(4)} (UTC${tz >= 0 ? "+" : ""}${tz})`;
+        `${item.lat.toFixed(4)}, ${item.lon.toFixed(4)} (UTC${item.tz >= 0 ? "+" : ""}${item.tz})`;
     }
 
     placeInput.addEventListener("input", () => {
       placeResolved = false;
       clearTimeout(searchTimer);
       const q = placeInput.value.trim();
-      if (q.length < 3) {
+      if (q.length < 2) {
         suggestionsBox.classList.add("hidden");
         return;
       }
 
       searchTimer = setTimeout(async () => {
-        const features = await lookupPlace(q);
-        if (!features.length) {
+        const items = await lookupPlace(q);
+        if (!items.length) {
           suggestionsBox.classList.add("hidden");
           return;
         }
 
-        suggestionsBox.innerHTML = features.map(f => {
-          const p = f.properties;
-          const label = [p.name, p.city, p.state, p.country].filter(Boolean).join(", ");
-          const [lon, lat] = f.geometry.coordinates;
-          const country = p.country || "";
-          return `<div class="suggestion-item" data-lat="${lat}" data-lon="${lon}" data-country="${country}">${label}</div>`;
-        }).join("");
-
+        suggestionsBox.innerHTML = items.map(item =>
+          `<div class="suggestion-item" data-lat="${item.lat}" data-lon="${item.lon}" data-tz="${item.tz}">${item.label}</div>`
+        ).join("");
         suggestionsBox.classList.remove("hidden");
-      }, 250);
+      }, 200);
     });
 
     suggestionsBox.addEventListener("click", (e) => {
-      const item = e.target.closest(".suggestion-item");
-      if (!item) return;
-
-      applyCoordinates(parseFloat(item.dataset.lat), parseFloat(item.dataset.lon), item.dataset.country);
-      placeInput.value = item.textContent;
+      const el = e.target.closest(".suggestion-item");
+      if (!el) return;
+      applyPlace({
+        lat: parseFloat(el.dataset.lat),
+        lon: parseFloat(el.dataset.lon),
+        tz: parseFloat(el.dataset.tz)
+      });
+      placeInput.value = el.textContent;
       suggestionsBox.classList.add("hidden");
     });
 
@@ -639,12 +617,13 @@
 
     // --- Chart Calculation & Rendering ---
     async function fetchChart() {
-      const typedPlace = placeInput.value.trim();
+      let typedPlace = placeInput.value.trim();
       if (!placeResolved && typedPlace.length >= 2) {
-        const features = await lookupPlace(typedPlace);
-        if (features.length) {
-          const [lon, lat] = features[0].geometry.coordinates;
-          applyCoordinates(lat, lon, features[0].properties.country || "");
+        const items = await lookupPlace(typedPlace);
+        if (items.length) {
+          applyPlace(items[0]);
+          placeInput.value = items[0].label;
+          typedPlace = items[0].label;
         }
       }
 

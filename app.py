@@ -1,4 +1,7 @@
 import os
+import urllib.parse
+import urllib.request
+import json
 import psycopg2
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, jsonify
@@ -9,18 +12,57 @@ from ai_reader import generate_deep_reading, ask_question
 load_dotenv()
 app = Flask(__name__)
 
+KERALA_PLACES = {
+    "kochi": ("Kochi, Kerala, India", 9.9312, 76.2673),
+    "ernakulam": ("Ernakulam, Kerala, India", 9.9816, 76.2999),
+    "thiruvananthapuram": ("Thiruvananthapuram, Kerala, India", 8.5241, 76.9366),
+    "trivandrum": ("Thiruvananthapuram, Kerala, India", 8.5241, 76.9366),
+    "kozhikode": ("Kozhikode, Kerala, India", 11.2588, 75.7804),
+    "calicut": ("Kozhikode, Kerala, India", 11.2588, 75.7804),
+    "vadakara": ("Vadakara, Kozhikode, Kerala, India", 11.6085, 75.5917),
+    "badagara": ("Vadakara, Kozhikode, Kerala, India", 11.6085, 75.5917),
+    "thrissur": ("Thrissur, Kerala, India", 10.5276, 76.2144),
+    "kannur": ("Kannur, Kerala, India", 11.8745, 75.3704),
+    "thalassery": ("Thalassery, Kannur, Kerala, India", 11.7491, 75.4890),
+    "kollam": ("Kollam, Kerala, India", 8.8932, 76.6141),
+    "alappuzha": ("Alappuzha, Kerala, India", 9.4981, 76.3388),
+    "kottayam": ("Kottayam, Kerala, India", 9.5916, 76.5222),
+    "palakkad": ("Palakkad, Kerala, India", 10.7867, 76.6548),
+    "malappuram": ("Malappuram, Kerala, India", 11.0510, 76.0711),
+    "tirur": ("Tirur, Malappuram, Kerala, India", 10.9167, 75.9245),
+    "kasaragod": ("Kasaragod, Kerala, India", 12.4996, 74.9869),
+    "pathanamthitta": ("Pathanamthitta, Kerala, India", 9.2648, 76.7870),
+    "idukki": ("Idukki, Kerala, India", 9.9189, 77.1025),
+    "wayanad": ("Kalpetta, Wayanad, Kerala, India", 11.6103, 76.0828),
+    "guruvayur": ("Guruvayur, Thrissur, Kerala, India", 10.5940, 76.0365),
+    "irinjalakuda": ("Irinjalakuda, Thrissur, Kerala, India", 10.3447, 76.2128),
+    "aluva": ("Aluva, Ernakulam, Kerala, India", 10.1004, 76.3570),
+    "muvattupuzha": ("Muvattupuzha, Ernakulam, Kerala, India", 9.9894, 76.5790),
+    "thripunithura": ("Thripunithura, Ernakulam, Kerala, India", 9.9487, 76.3464),
+    "payyanur": ("Payyanur, Kannur, Kerala, India", 12.0996, 75.1935),
+    "koyilandy": ("Koyilandy, Kozhikode, Kerala, India", 11.4429, 75.6976),
+    "bangalore": ("Bengaluru, Karnataka, India", 12.9716, 77.5946),
+    "bengaluru": ("Bengaluru, Karnataka, India", 12.9716, 77.5946),
+    "chennai": ("Chennai, Tamil Nadu, India", 13.0827, 80.2707),
+    "mumbai": ("Mumbai, Maharashtra, India", 19.0760, 72.8777),
+    "delhi": ("New Delhi, Delhi, India", 28.6139, 77.2090),
+    "dubai": ("Dubai, United Arab Emirates", 25.2048, 55.2708),
+    "abu dhabi": ("Abu Dhabi, United Arab Emirates", 24.4539, 54.3773),
+    "doha": ("Doha, Qatar", 25.2854, 51.5310),
+}
+
 
 def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_response=None):
     db_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL")
     if not db_url:
-        return  # Skips silently when running locally without a DB URL
+        return
     try:
         conn = psycopg2.connect(db_url)
         cur = conn.cursor()
         cur.execute("""
             CREATE TABLE IF NOT EXISTS user_activity (
                 id SERIAL PRIMARY KEY,
-                created_at TIMESTAMPTZ DEFAULT NOW(),
+                created_at TIMESTAMP DEFAULT (NOW() AT TIME ZONE 'Asia/Kolkata'),
                 event_type VARCHAR(30),
                 user_name TEXT,
                 dob VARCHAR(20),
@@ -46,6 +88,35 @@ def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_respon
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/api/geocode")
+def api_geocode():
+    q = request.args.get("q", "").strip()
+    if len(q) < 2:
+        return jsonify({"results": []})
+
+    results = []
+    q_low = q.lower()
+    for key, (label, lat, lon) in KERALA_PLACES.items():
+        if q_low in key or key in q_low:
+            results.append({"label": label, "lat": lat, "lon": lon, "tz": 5.5 if "India" in label else round(lon / 15)})
+
+    if not results:
+        try:
+            url = f"https://nominatim.openstreetmap.org/search?format=json&q={urllib.parse.quote(q)}&limit=5"
+            req = urllib.request.Request(url, headers={"User-Agent": "VedicGrahanilaApp/1.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                rows = json.loads(resp.read().decode("utf-8"))
+                for r in rows:
+                    lat, lon = float(r["lat"]), float(r["lon"])
+                    disp = r.get("display_name", q)
+                    tz = 5.5 if ("India" in disp or (6 <= lat <= 37 and 68 <= lon <= 98)) else round(lon / 15)
+                    results.append({"label": disp, "lat": lat, "lon": lon, "tz": tz})
+        except Exception as e:
+            print("Geocode error:", e)
+
+    return jsonify({"results": results})
 
 
 @app.route("/api/chart", methods=["POST"])
