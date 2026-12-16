@@ -8,6 +8,7 @@ from flask import Flask, render_template, request, jsonify
 from astro_engine import calculate_chart
 from predictions import build_predictions
 from ai_reader import generate_deep_reading, ask_question
+from porutham import evaluate_porutham, evaluate_general_porutham
 
 load_dotenv()
 app = Flask(__name__)
@@ -15,6 +16,7 @@ app = Flask(__name__)
 KERALA_PLACES = {
     "kochi": ("Kochi, Kerala, India", 9.9312, 76.2673),
     "ernakulam": ("Ernakulam, Kerala, India", 9.9816, 76.2999),
+    "eroor": ("Eroor, Kochi, Kerala, India", 9.9634, 76.3422),
     "thiruvananthapuram": ("Thiruvananthapuram, Kerala, India", 8.5241, 76.9366),
     "trivandrum": ("Thiruvananthapuram, Kerala, India", 8.5241, 76.9366),
     "kozhikode": ("Kozhikode, Kerala, India", 11.2588, 75.7804),
@@ -53,6 +55,10 @@ KERALA_PLACES = {
 
 
 def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_response=None):
+    clean_name = (name or "").strip()
+    if event_type == "chart" and not clean_name:
+        return
+
     db_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL")
     if not db_url:
         return
@@ -65,8 +71,8 @@ def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_respon
                 created_at TIMESTAMP DEFAULT (NOW() AT TIME ZONE 'Asia/Kolkata'),
                 event_type VARCHAR(30),
                 user_name TEXT,
-                dob VARCHAR(20),
-                tob VARCHAR(20),
+                dob VARCHAR(40),
+                tob VARCHAR(40),
                 birth_place TEXT,
                 lang VARCHAR(10),
                 question TEXT,
@@ -77,7 +83,7 @@ def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_respon
             INSERT INTO user_activity
             (event_type, user_name, dob, tob, birth_place, lang, question, ai_response)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
-        """, (event_type, name, dob, tob, place, lang, question, ai_response))
+        """, (event_type, clean_name, dob, tob, place, lang, question, ai_response))
         conn.commit()
         cur.close()
         conn.close()
@@ -99,8 +105,13 @@ def api_geocode():
     results = []
     q_low = q.lower()
     for key, (label, lat, lon) in KERALA_PLACES.items():
-        if q_low in key or key in q_low:
-            results.append({"label": label, "lat": lat, "lon": lon, "tz": 5.5 if "India" in label else round(lon / 15)})
+        if q_low in key or key in q_low or q_low in label.lower():
+            results.append({
+                "label": label,
+                "lat": lat,
+                "lon": lon,
+                "tz": 5.5 if "India" in label else round(lon / 15)
+            })
 
     if not results:
         try:
@@ -140,6 +151,58 @@ def api_chart():
             lang=data.get("lang", "en"),
         )
         return jsonify({"ok": True, "chart": chart, "predictions": preds})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
+
+
+@app.route("/api/porutham", methods=["POST"])
+def api_porutham():
+    data = request.get_json(force=True)
+    try:
+        mode = data.get("mode", "marriage")
+        context_type = data.get("context", "general")
+        p1_in = data.get("person1") or data.get("groom")
+        p2_in = data.get("person2") or data.get("bride")
+
+        chart1 = calculate_chart(
+            dob=p1_in["dob"],
+            tob=p1_in["tob"],
+            lat=float(p1_in.get("lat", 9.9312)),
+            lon=float(p1_in.get("lon", 76.2673)),
+            tz_offset=float(p1_in.get("tz", 5.5)),
+        )
+        chart2 = calculate_chart(
+            dob=p2_in["dob"],
+            tob=p2_in["tob"],
+            lat=float(p2_in.get("lat", 9.9312)),
+            lon=float(p2_in.get("lon", 76.2673)),
+            tz_offset=float(p2_in.get("tz", 5.5)),
+        )
+
+        if mode == "general":
+            result = evaluate_general_porutham(chart1, chart2, context_type=context_type)
+            event_label = f"general_{context_type}"
+        else:
+            result = evaluate_porutham(chart1, chart2)
+            result["mode"] = "marriage"
+            event_label = "marriage_porutham"
+
+        pair_label = f"{p1_in.get('name', 'Person 1')} & {p2_in.get('name', 'Person 2')}"
+        save_to_db(
+            event_type=event_label,
+            name=pair_label,
+            dob=f"{p1_in['dob']} / {p2_in['dob']}",
+            tob=f"{p1_in['tob']} / {p2_in['tob']}",
+            place=f"{p1_in.get('place', '')} | {p2_in.get('place', '')}",
+            lang=data.get("lang", "en"),
+        )
+
+        return jsonify({
+            "ok": True,
+            "groom_chart": chart1,
+            "bride_chart": chart2,
+            "porutham": result
+        })
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 400
 

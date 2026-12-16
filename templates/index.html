@@ -29,7 +29,6 @@
       color: var(--text);
     }
 
-    /* Hero Header with Mandala & Lamp Artwork */
     header {
       position: relative;
       overflow: hidden;
@@ -50,111 +49,66 @@
       position: relative;
       z-index: 2;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .brand-icon {
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
-    }
-    .brand h1 {
-      margin: 0;
-      font-family: "Cinzel", "Noto Sans Malayalam", serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.4px;
-      color: #fff8ea;
-    }
-    .brand p {
-      margin: 3px 0 0;
-      font-size: 0.84rem;
-      color: var(--gold-light);
-      opacity: 0.92;
-    }
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon { width: 52px; height: 52px; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3)); }
+    .brand h1 { margin: 0; font-family: "Cinzel", "Noto Sans Malayalam", serif; font-size: 1.5rem; letter-spacing: 0.4px; color: #fff8ea; }
+    .brand p { margin: 3px 0 0; font-size: 0.84rem; color: var(--gold-light); opacity: 0.92; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-ghost {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(244,228,193,0.55);
-      padding: 9px 16px;
-      border-radius: 24px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: background 0.2s;
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(244,228,193,0.55);
+      padding: 9px 16px; border-radius: 24px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
     }
     .btn-ghost:hover { background: rgba(255,255,255,0.24); }
     .btn-gold {
-      background: linear-gradient(135deg, #e0b35a, #c28b2c);
-      color: #2f1406;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 24px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.88rem;
+      background: linear-gradient(135deg, #e0b35a, #c28b2c); color: #2f1406; border: none;
+      padding: 9px 18px; border-radius: 24px; cursor: pointer; font-weight: 700; font-size: 0.88rem;
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
     .btn-gold:hover { filter: brightness(1.06); }
-    .header-mandala {
-      position: absolute;
-      right: -60px;
-      top: -70px;
-      width: 260px;
-      height: 260px;
-      opacity: 0.12;
-      pointer-events: none;
-    }
+    .header-mandala { position: absolute; right: -60px; top: -70px; width: 260px; height: 260px; opacity: 0.12; pointer-events: none; }
 
     .container { max-width: 1120px; margin: 24px auto; padding: 0 16px 64px; }
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 20px rgba(92, 54, 24, 0.06);
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 22px; box-shadow: 0 6px 20px rgba(92, 54, 24, 0.06);
+    }
+
+    /* Mode Switch Tabs */
+    .mode-tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+    .tab-btn {
+      flex: 1; padding: 12px 18px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fffdf9; color: var(--primary-dark); font-weight: 700; font-size: 0.96rem; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), #9b2226); color: #fff;
+      border-color: var(--primary); box-shadow: 0 4px 12px rgba(122,22,28,0.2);
     }
 
     /* Form */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 0.9fr 1.4fr 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .form-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-    }
+    .form-grid { display: grid; grid-template-columns: 1.2fr 1fr 0.9fr 1.4fr 1fr; gap: 12px; align-items: start; }
+    @media (max-width: 900px) { .form-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } }
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.94rem;
-      background: #fffdf9;
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.94rem; background: #fffdf9;
     }
-    input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,150,62,0.16); }
+    input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,150,62,0.16); }
     button.primary {
-      background: linear-gradient(135deg, var(--primary), #9b2226);
-      color: #fff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.94rem;
+      background: linear-gradient(135deg, var(--primary), #9b2226); color: #fff; border: none;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.94rem;
       box-shadow: 0 3px 10px rgba(122,22,28,0.22);
     }
     button.primary:hover { filter: brightness(1.06); }
+
+    /* Dual Comparison Form */
+    .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 820px) { .dual-grid { grid-template-columns: 1fr; } }
+    .person-box {
+      background: #fffdf9; border: 1px solid var(--border); border-top: 4px solid var(--gold);
+      border-radius: 14px; padding: 16px;
+    }
+    .person-box h3 { margin: 0 0 12px; color: var(--primary); font-size: 1.05rem; }
+    .person-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Location Dropdown */
     .search-wrap { position: relative; }
@@ -163,50 +117,25 @@
       background: #fff; border: 1px solid var(--border); border-radius: 10px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.16); max-height: 220px; overflow-y: auto;
     }
-    .suggestion-item {
-      padding: 9px 12px; cursor: pointer; font-size: 0.86rem; border-bottom: 1px solid #f4ece0;
-    }
+    .suggestion-item { padding: 9px 12px; cursor: pointer; font-size: 0.86rem; border-bottom: 1px solid #f4ece0; }
     .suggestion-item:hover { background: #fbf4ea; }
     .coord-info { color: var(--muted); font-size: 0.74rem; display: block; margin-top: 4px; }
 
-    /* Personalized Jathakam Banner */
+    /* Banner & Snapshot */
     .jathakam-banner {
-      background: linear-gradient(135deg, #fffaf0 0%, #f9ecd4 100%);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(135deg, #fffaf0 0%, #f9ecd4 100%); border: 2px solid var(--gold);
+      border-radius: 16px; padding: 20px 24px; margin-bottom: 22px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
     }
-    .banner-left { display: flex; align-items: center; gap: 16px; z-index: 2; }
+    .banner-left { display: flex; align-items: center; gap: 16px; }
     .banner-emblem { width: 58px; height: 58px; flex-shrink: 0; }
-    .banner-title {
-      margin: 0;
-      font-family: "Cinzel", "Noto Sans Malayalam", serif;
-      color: var(--primary);
-      font-size: 1.45rem;
-    }
-    .banner-meta {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
+    .banner-title { margin: 0; font-family: "Cinzel", "Noto Sans Malayalam", serif; color: var(--primary); font-size: 1.45rem; }
+    .banner-meta { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
 
-    /* Snapshot Cards */
     .snapshot { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
     .stat {
-      background: linear-gradient(180deg, #fffdf9, #fbf2e3);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 14px;
+      background: linear-gradient(180deg, #fffdf9, #fbf2e3); border: 1px solid var(--border);
+      border-left: 4px solid var(--gold); border-radius: 12px; padding: 14px;
     }
     .stat small { color: var(--muted); display: block; font-size: 0.78rem; margin-bottom: 4px; }
     .stat strong { color: var(--primary); font-size: 1.04rem; }
@@ -214,170 +143,80 @@
     /* South Indian 4x4 Grahanila */
     .chart-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     @media (max-width: 820px) { .chart-wrap { grid-template-columns: 1fr; } }
-    .section-title {
-      margin: 0 0 14px;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.15rem;
-    }
+    .section-title { margin: 0 0 14px; color: var(--primary); display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
     .grahanila {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, 94px);
-      border: 2.5px solid var(--primary);
-      background: #fffdf8;
-      border-radius: 4px;
-      box-shadow: inset 0 0 0 2px #f6e7cb;
+      display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 94px);
+      border: 2.5px solid var(--primary); background: #fffdf8; border-radius: 4px;
     }
-    .cell {
-      border: 1px solid var(--gold);
-      padding: 6px;
-      font-size: 0.78rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .cell { border: 1px solid var(--gold); padding: 6px; font-size: 0.78rem; display: flex; flex-direction: column; justify-content: space-between; }
     .cell-title { font-weight: 700; color: var(--primary); font-size: 0.72rem; }
     .cell-center {
-      grid-column: 2 / 4;
-      grid-row: 2 / 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: radial-gradient(circle, #fff9ec 0%, #f8ebd2 100%);
-      padding: 10px;
+      grid-column: 2 / 4; grid-row: 2 / 4; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      background: radial-gradient(circle, #fff9ec 0%, #f8ebd2 100%); padding: 10px;
     }
     .cell-center strong { color: var(--primary); font-size: 0.96rem; }
     .cell-center .center-name { font-weight: 700; color: #3a1c12; margin: 3px 0; font-size: 0.9rem; }
-    .badge {
-      display: inline-block;
-      background: #f5e5cc;
-      color: #5b1a18;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin: 1px;
-      font-weight: 700;
-      font-size: 0.74rem;
-    }
+    .badge { display: inline-block; background: #f5e5cc; color: #5b1a18; padding: 2px 6px; border-radius: 4px; margin: 1px; font-weight: 700; font-size: 0.74rem; }
     .badge.lagna { background: var(--primary); color: #fff; }
 
-    /* Dasha List */
-    .dasha-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-bottom: 1px solid #efe4d2;
-      font-size: 0.9rem;
-    }
-    .dasha-row.active {
-      background: #fff0d6;
-      font-weight: 700;
-      border-left: 4px solid var(--primary);
-      color: var(--primary-dark);
-    }
+    /* Dasha & Porutham Rows */
+    .dasha-row { display: flex; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid #efe4d2; font-size: 0.9rem; }
+    .dasha-row.active { background: #fff0d6; font-weight: 700; border-left: 4px solid var(--primary); color: var(--primary-dark); }
+    .porutham-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid #efe4d2; gap: 12px; }
+    .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    .status-ok { background: #e3f5e8; color: #196b32; }
+    .status-mid { background: #fff1d6; color: #8c5300; }
+    .status-bad { background: #fde4e4; color: #991b1b; }
 
     /* Prediction Cards */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 26px 0 16px;
-    }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 26px 0 16px; }
     .divider h2 { margin: 0; color: var(--primary); font-size: 1.3rem; }
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold), transparent);
-    }
+    .divider::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
     .pred-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      border-top: 4px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(92,54,24,0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; border-top: 4px solid var(--gold); box-shadow: 0 4px 12px rgba(92,54,24,0.04);
     }
-    .pred-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(92,54,24,0.09); }
     .pred-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .pred-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--primary-dark); }
-    .icon-pill {
-      width: 34px; height: 34px; border-radius: 10px; background: #fbf0dc;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;
-    }
+    .icon-pill { width: 34px; height: 34px; border-radius: 10px; background: #fbf0dc; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; }
     .stars { color: #d48011; letter-spacing: 1px; font-size: 0.95rem; white-space: nowrap; }
-    .advice {
-      background: #fbf5ea;
-      border-left: 3px solid var(--gold);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.87rem;
-      margin-top: 12px;
-    }
+    .advice { background: #fbf5ea; border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 8px; font-size: 0.87rem; margin-top: 12px; }
 
-    /* AI Section */
-    .ai-output {
-      white-space: pre-wrap;
-      line-height: 1.7;
-      background: #fffdf9;
-      padding: 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-top: 14px;
-    }
+    .ai-output { white-space: pre-wrap; line-height: 1.7; background: #fffdf9; padding: 18px; border-radius: 12px; border: 1px solid var(--border); margin-top: 14px; }
     .hidden { display: none !important; }
 
-    /* Print / Save PDF Styling */
     @page { size: A4; margin: 12mm; }
     @media print {
       body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .no-print { display: none !important; }
-      header { padding: 14px 18px; box-shadow: none; border-radius: 8px; margin-bottom: 14px; }
       .container { max-width: 100%; margin: 0; padding: 0; }
-      .panel, .pred-card, .jathakam-banner { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-      .chart-wrap { grid-template-columns: 1fr 1fr; gap: 16px; }
-      .cards-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-      .pred-card { padding: 12px; }
-      .grahanila { grid-template-rows: repeat(4, 78px); }
+      .panel, .pred-card, .jathakam-banner { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <header>
-    <!-- Decorative Mandala Background SVG -->
     <svg class="header-mandala" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="100" cy="100" r="92" stroke="#F4E4C1" stroke-width="1.5" stroke-dasharray="4 4"/>
       <circle cx="100" cy="100" r="74" stroke="#F4E4C1" stroke-width="1.5"/>
       <circle cx="100" cy="100" r="52" stroke="#F4E4C1" stroke-width="1.2"/>
       <circle cx="100" cy="100" r="24" stroke="#F4E4C1" stroke-width="1.5"/>
-      <path d="M100 8L114 48L152 24L136 64L178 68L142 96L178 124L136 128L152 168L114 144L100 184L86 144L48 168L64 128L22 124L58 96L22 68L64 64L48 24L86 48L100 8Z" stroke="#F4E4C1" stroke-width="1.2"/>
     </svg>
 
     <div class="header-inner">
       <div class="brand">
-        <!-- Traditional Kerala Nilavilakku (Brass Lamp) SVG -->
         <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="32" r="30" fill="rgba(244,228,193,0.14)" stroke="#E5B960" stroke-width="1.5"/>
-          <!-- Flame -->
           <path d="M32 10C35.5 15 36.5 18.5 34.5 21.5C33.5 23 30.5 23 29.5 21.5C27.5 18.5 28.5 15 32 10Z" fill="#FFD166"/>
-          <path d="M32 14C33.5 16.5 33.8 18.5 32.8 20C32.3 20.6 31.7 20.6 31.2 20C30.2 18.5 30.5 16.5 32 14Z" fill="#FFF3C4"/>
-          <!-- Lamp Top & Oil Dish -->
           <path d="M22 25H42L38 30H26L22 25Z" fill="#E5B960"/>
           <rect x="29.5" y="30" width="5" height="16" rx="2" fill="#D4A143"/>
-          <ellipse cx="32" cy="37" rx="6" ry="2.2" fill="#F0C873"/>
-          <!-- Base -->
           <path d="M23 46H41L45 51H19L23 46Z" fill="#E5B960"/>
-          <rect x="17" y="51" width="30" height="3" rx="1.5" fill="#C28B2C"/>
         </svg>
         <div>
           <h1 id="appTitle">Vedic Life & Kerala Grahanila</h1>
-          <p id="appSubtitle">Traditional South Indian Horoscope & Everyday Life Guidance</p>
+          <p id="appSubtitle">Traditional South Indian Horoscope, Porutham & Everyday Guidance</p>
         </div>
       </div>
 
@@ -389,98 +228,182 @@
   </header>
 
   <div class="container">
-    <!-- Input Form (Hidden on Print) -->
-    <div class="panel no-print">
-      <div class="form-grid">
-        <div>
-          <label id="lblName">Full Name</label>
-          <input type="text" id="personName" placeholder="Enter Name (optional)" />
+    <div class="mode-tabs no-print">
+      <button class="tab-btn active" id="tabSingle">🪷 Personal Horoscope (ജാതകം)</button>
+      <button class="tab-btn" id="tabPorutham">🤝 Porutham Check (പൊരുത്തം — Marriage & General)</button>
+    </div>
+
+    <!-- Single Person Horoscope Section -->
+    <div id="singleSection">
+      <div class="panel no-print">
+        <div class="form-grid">
+          <div>
+            <label id="lblName">Full Name</label>
+            <input type="text" id="personName" placeholder="Enter Name" />
+          </div>
+          <div>
+            <label id="lblDob">Date of Birth</label>
+            <input type="date" id="dob" value="2001-05-08" />
+          </div>
+          <div>
+            <label id="lblTob">Time of Birth</label>
+            <input type="time" id="tob" value="10:00" />
+          </div>
+          <div class="search-wrap">
+            <label id="lblPlace">Birth Place</label>
+            <input type="text" id="placeSearch" value="Kochi, Kerala, India" autocomplete="off" placeholder="Search city, town, or village..." />
+            <div id="suggestions" class="suggestions hidden"></div>
+            <small id="coordInfo" class="coord-info">9.9312, 76.2673 (UTC+5.5)</small>
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <button class="primary" id="btnCalc" style="width:100%;">Generate Horoscope</button>
+          </div>
         </div>
-        <div>
-          <label id="lblDob">Date of Birth</label>
-          <input type="date" id="dob" value="2001-05-08" />
+      </div>
+
+      <div id="results" class="hidden">
+        <div class="jathakam-banner">
+          <div class="banner-left">
+            <svg class="banner-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="29" fill="#7A161C" stroke="#C8963E" stroke-width="2.5"/>
+              <circle cx="32" cy="32" r="11" fill="#F4C76A"/>
+            </svg>
+            <div>
+              <h2 class="banner-title" id="bannerName">Horoscope Report</h2>
+              <p class="banner-meta" id="bannerMeta"></p>
+            </div>
+          </div>
+          <button class="btn-gold no-print" id="btnPrintBanner">🖨️ Print / Save PDF</button>
         </div>
-        <div>
-          <label id="lblTob">Time of Birth</label>
-          <input type="time" id="tob" value="10:00" />
+
+        <div class="panel"><div class="snapshot" id="snapshot"></div></div>
+
+        <div class="panel">
+          <div class="chart-wrap">
+            <div>
+              <h3 class="section-title" id="rashiHeading">🪷 Kerala Grahanila (Rashi Chart)</h3>
+              <div class="grahanila" id="rashiGrid"></div>
+            </div>
+            <div>
+              <h3 class="section-title" id="dashaHeading">⏳ Life Phases Timeline (Vimshottari Dasha)</h3>
+              <div id="dashaList"></div>
+            </div>
+          </div>
         </div>
-        <div class="search-wrap">
-          <label id="lblPlace">Birth Place</label>
-          <input type="text" id="placeSearch" value="Kochi, Kerala, India" autocomplete="off" placeholder="Search city, town, or village..." />
-          <div id="suggestions" class="suggestions hidden"></div>
-          <small id="coordInfo" class="coord-info">9.9312, 76.2673 (UTC+5.5)</small>
-        </div>
-        <div>
-          <label>&nbsp;</label>
-          <button class="primary" id="btnCalc" style="width:100%;">Generate Horoscope</button>
+
+        <div class="divider"><h2 id="predHeading">Everyday Life Predictions</h2></div>
+        <div class="cards-grid" id="predCards"></div>
+
+        <div class="panel" id="aiPanel" style="margin-top:24px;">
+          <h3 class="section-title" id="aiHeading">✨ Personal AI Life Reading (Gemini)</h3>
+          <button class="primary no-print" id="btnAiReading">Generate Full Personal Reading</button>
+          <div id="aiReadingBox" class="ai-output hidden"></div>
+
+          <div class="no-print" style="margin-top:18px; display:flex; gap:10px;">
+            <input type="text" id="askInput" placeholder="Ask a personal question (e.g., When is a good time to buy a car or change jobs?)" />
+            <button class="primary" id="btnAsk">Ask</button>
+          </div>
+          <div id="askBox" class="ai-output hidden"></div>
         </div>
       </div>
     </div>
 
-    <!-- Results Area -->
-    <div id="results" class="hidden">
-      <!-- Personalized Horoscope Banner -->
-      <div class="jathakam-banner">
-        <div class="banner-left">
-          <!-- Sun & Stars Crest SVG -->
-          <svg class="banner-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="29" fill="#7A161C" stroke="#C8963E" stroke-width="2.5"/>
-            <circle cx="32" cy="32" r="11" fill="#F4C76A"/>
-            <g stroke="#F4C76A" stroke-width="2.2" stroke-linecap="round">
-              <line x1="32" y1="8" x2="32" y2="15"/>
-              <line x1="32" y1="49" x2="32" y2="56"/>
-              <line x1="8" y1="32" x2="15" y2="32"/>
-              <line x1="49" y1="32" x2="56" y2="32"/>
-              <line x1="15" y1="15" x2="20" y2="20"/>
-              <line x1="44" y1="44" x2="49" y2="49"/>
-              <line x1="49" y1="15" x2="44" y2="20"/>
-              <line x1="20" y1="44" x2="15" y2="49"/>
-            </g>
-          </svg>
-          <div>
-            <h2 class="banner-title" id="bannerName">Horoscope Report</h2>
-            <p class="banner-meta" id="bannerMeta"></p>
+    <!-- Porutham Comparison Section -->
+    <div id="poruthamSection" class="hidden">
+      <div class="panel no-print">
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:end; justify-content:space-between; margin-bottom:16px;">
+          <div style="flex:1; min-width:240px;">
+            <label for="poruthamMode">Porutham Type (പൊരുത്ത തരം)</label>
+            <select id="poruthamMode">
+              <option value="marriage">💍 Marriage Porutham (വിവാഹ പൊരുത്തം — 10 Points)</option>
+              <option value="general">🤝 General Porutham (പൊതുവായ പൊരുത്തം — Friends / Family / Business / Team)</option>
+            </select>
+          </div>
+          <div id="generalContextWrap" class="hidden" style="min-width:210px;">
+            <label for="generalContext">Relationship / Purpose</label>
+            <select id="generalContext">
+              <option value="friendship">Friendship / Family</option>
+              <option value="business">Business / Partnership</option>
+              <option value="team">Colleague / Team</option>
+            </select>
           </div>
         </div>
-        <button class="btn-gold no-print" id="btnPrintBanner">🖨️ Print / Save PDF</button>
-      </div>
 
-      <!-- Quick Snapshot -->
-      <div class="panel">
-        <div class="snapshot" id="snapshot"></div>
-      </div>
+        <div class="dual-grid">
+          <div class="person-box">
+            <h3 id="groomHeading">👨 Groom Details (വരൻ)</h3>
+            <div class="person-fields">
+              <div style="grid-column: 1 / -1;">
+                <label>Name</label>
+                <input type="text" id="groomName" placeholder="Groom / First Person Name" />
+              </div>
+              <div>
+                <label>Date of Birth</label>
+                <input type="date" id="groomDob" value="1995-06-19" />
+              </div>
+              <div>
+                <label>Time of Birth</label>
+                <input type="time" id="groomTob" value="09:30" />
+              </div>
+              <div class="search-wrap" style="grid-column: 1 / -1;">
+                <label>Birth Place</label>
+                <input type="text" id="groomPlace" value="Kochi, Kerala, India" autocomplete="off" />
+                <div id="groomSuggestions" class="suggestions hidden"></div>
+                <small id="groomCoord" class="coord-info">9.9312, 76.2673 (UTC+5.5)</small>
+              </div>
+            </div>
+          </div>
 
-      <!-- Grahanila & Dasha -->
-      <div class="panel">
-        <div class="chart-wrap">
-          <div>
-            <h3 class="section-title" id="rashiHeading">🪷 Kerala Grahanila (Rashi Chart)</h3>
-            <div class="grahanila" id="rashiGrid"></div>
+          <div class="person-box">
+            <h3 id="brideHeading">👩 Bride Details (വധു)</h3>
+            <div class="person-fields">
+              <div style="grid-column: 1 / -1;">
+                <label>Name</label>
+                <input type="text" id="brideName" placeholder="Bride / Second Person Name" />
+              </div>
+              <div>
+                <label>Date of Birth</label>
+                <input type="date" id="brideDob" value="1998-04-01" />
+              </div>
+              <div>
+                <label>Time of Birth</label>
+                <input type="time" id="brideTob" value="11:15" />
+              </div>
+              <div class="search-wrap" style="grid-column: 1 / -1;">
+                <label>Birth Place</label>
+                <input type="text" id="bridePlace" value="Kozhikode, Kerala, India" autocomplete="off" />
+                <div id="brideSuggestions" class="suggestions hidden"></div>
+                <small id="brideCoord" class="coord-info">11.2588, 75.7804 (UTC+5.5)</small>
+              </div>
+            </div>
           </div>
-          <div>
-            <h3 class="section-title" id="dashaHeading">⏳ Life Phases Timeline (Vimshottari Dasha)</h3>
-            <div id="dashaList"></div>
-          </div>
+        </div>
+
+        <div style="margin-top:16px; text-align:center;">
+          <button class="primary" id="btnPorutham" style="padding:12px 28px; font-size:1rem;">
+            Check 10-Point Porutham (പൊരുത്തം പരിശോധിക്കുക)
+          </button>
         </div>
       </div>
 
-      <!-- 8 Everyday Life Prediction Cards -->
-      <div class="divider">
-        <h2 id="predHeading">Everyday Life Predictions</h2>
-      </div>
-      <div class="cards-grid" id="predCards"></div>
-
-      <!-- AI Astrologer -->
-      <div class="panel" id="aiPanel" style="margin-top:24px;">
-        <h3 class="section-title" id="aiHeading">✨ Personal AI Life Reading (Gemini)</h3>
-        <button class="primary no-print" id="btnAiReading">Generate Full Personal Reading</button>
-        <div id="aiReadingBox" class="ai-output hidden"></div>
-
-        <div class="no-print" style="margin-top:18px; display:flex; gap:10px;">
-          <input type="text" id="askInput" placeholder="Ask a personal question (e.g., When is a good time to buy a car or change jobs?)" />
-          <button class="primary" id="btnAsk">Ask</button>
+      <div id="poruthamResults" class="hidden">
+        <div class="jathakam-banner">
+          <div class="banner-left">
+            <div>
+              <h2 class="banner-title" id="poruthamVerdict"></h2>
+              <p class="banner-meta" id="poruthamSummary"></p>
+            </div>
+          </div>
+          <button class="btn-gold no-print" onclick="window.print()">🖨️ Print / Save PDF</button>
         </div>
-        <div id="askBox" class="ai-output hidden"></div>
+
+        <div class="panel"><div class="snapshot" id="poruthamSnapshot"></div></div>
+
+        <div class="panel">
+          <h3 class="section-title" id="poruthamTableTitle">📋 Porutham Breakdown</h3>
+          <div id="poruthamList"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -488,7 +411,10 @@
   <script>
     let lang = "en";
     let currentData = null;
+    let poruthamData = null;
     let selectedPlace = { lat: 9.9312, lon: 76.2673, tz: 5.5 };
+    let groomPlaceObj = { lat: 9.9312, lon: 76.2673, tz: 5.5 };
+    let bridePlaceObj = { lat: 11.2588, lon: 75.7804, tz: 5.5 };
     let searchTimer = null;
     let placeResolved = true;
 
@@ -507,27 +433,67 @@
       { r: 2, c: 1, idx: 10, en: "Aquarius", ml: "കുംഭം" }
     ];
 
-    // --- Location Autocomplete + Server Geocoding Fallback ---
-    const placeInput = document.getElementById("placeSearch");
-    const suggestionsBox = document.getElementById("suggestions");
+    const LOCAL_PLACES = [
+      { label: "Kochi, Kerala, India", lat: 9.9312, lon: 76.2673, tz: 5.5 },
+      { label: "Ernakulam, Kerala, India", lat: 9.9816, lon: 76.2999, tz: 5.5 },
+      { label: "Eroor, Kochi, Kerala, India", lat: 9.9634, lon: 76.3422, tz: 5.5 },
+      { label: "Thripunithura, Ernakulam, Kerala, India", lat: 9.9487, lon: 76.3464, tz: 5.5 },
+      { label: "Aluva, Ernakulam, Kerala, India", lat: 10.1004, lon: 76.3570, tz: 5.5 },
+      { label: "Muvattupuzha, Ernakulam, Kerala, India", lat: 9.9894, lon: 76.5790, tz: 5.5 },
+      { label: "Thiruvananthapuram, Kerala, India", lat: 8.5241, lon: 76.9366, tz: 5.5 },
+      { label: "Kollam, Kerala, India", lat: 8.8932, lon: 76.6141, tz: 5.5 },
+      { label: "Pathanamthitta, Kerala, India", lat: 9.2648, lon: 76.7870, tz: 5.5 },
+      { label: "Alappuzha, Kerala, India", lat: 9.4981, lon: 76.3388, tz: 5.5 },
+      { label: "Kottayam, Kerala, India", lat: 9.5916, lon: 76.5222, tz: 5.5 },
+      { label: "Idukki, Kerala, India", lat: 9.9189, lon: 77.1025, tz: 5.5 },
+      { label: "Thrissur, Kerala, India", lat: 10.5276, lon: 76.2144, tz: 5.5 },
+      { label: "Irinjalakuda, Thrissur, Kerala, India", lat: 10.3447, lon: 76.2128, tz: 5.5 },
+      { label: "Guruvayur, Thrissur, Kerala, India", lat: 10.5940, lon: 76.0365, tz: 5.5 },
+      { label: "Palakkad, Kerala, India", lat: 10.7867, lon: 76.6548, tz: 5.5 },
+      { label: "Malappuram, Kerala, India", lat: 11.0510, lon: 76.0711, tz: 5.5 },
+      { label: "Tirur, Malappuram, Kerala, India", lat: 10.9167, lon: 75.9245, tz: 5.5 },
+      { label: "Kozhikode, Kerala, India", lat: 11.2588, lon: 75.7804, tz: 5.5 },
+      { label: "Vadakara, Kozhikode, Kerala, India", lat: 11.6085, lon: 75.5917, tz: 5.5 },
+      { label: "Koyilandy, Kozhikode, Kerala, India", lat: 11.4429, lon: 75.6976, tz: 5.5 },
+      { label: "Kalpetta, Wayanad, Kerala, India", lat: 11.6103, lon: 76.0828, tz: 5.5 },
+      { label: "Kannur, Kerala, India", lat: 11.8745, lon: 75.3704, tz: 5.5 },
+      { label: "Thalassery, Kannur, Kerala, India", lat: 11.7491, lon: 75.4890, tz: 5.5 },
+      { label: "Payyanur, Kannur, Kerala, India", lat: 12.0996, lon: 75.1935, tz: 5.5 },
+      { label: "Kasaragod, Kerala, India", lat: 12.4996, lon: 74.9869, tz: 5.5 },
+      { label: "Bengaluru, Karnataka, India", lat: 12.9716, lon: 77.5946, tz: 5.5 },
+      { label: "Chennai, Tamil Nadu, India", lat: 13.0827, lon: 80.2707, tz: 5.5 },
+      { label: "Mumbai, Maharashtra, India", lat: 19.0760, lon: 72.8777, tz: 5.5 },
+      { label: "New Delhi, Delhi, India", lat: 28.6139, lon: 77.2090, tz: 5.5 },
+      { label: "Dubai, United Arab Emirates", lat: 25.2048, lon: 55.2708, tz: 4 },
+      { label: "Abu Dhabi, United Arab Emirates", lat: 24.4539, lon: 54.3773, tz: 4 },
+      { label: "Doha, Qatar", lat: 25.2854, lon: 51.5310, tz: 3 }
+    ];
 
     async function lookupPlace(q) {
+      const qLow = q.toLowerCase();
+      const localMatches = LOCAL_PLACES.filter(p => p.label.toLowerCase().includes(qLow));
+      if (localMatches.length) return localMatches;
+
       try {
         const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return data.results || [];
+        if (res.ok) {
+          const data = await res.json();
+          if (data.results && data.results.length) return data.results;
+        }
       } catch (err) {
-        console.error("Geocode lookup error:", err);
-        return [];
+        console.warn("Server geocode failed:", err);
       }
+      return [];
     }
+
+    const placeInput = document.getElementById("placeSearch");
+    const suggestionsBox = document.getElementById("suggestions");
+    const coordInfo = document.getElementById("coordInfo");
 
     function applyPlace(item) {
       selectedPlace = { lat: item.lat, lon: item.lon, tz: item.tz };
       placeResolved = true;
-      document.getElementById("coordInfo").textContent =
-        `${item.lat.toFixed(4)}, ${item.lon.toFixed(4)} (UTC${item.tz >= 0 ? "+" : ""}${item.tz})`;
+      coordInfo.textContent = `${item.lat.toFixed(4)}, ${item.lon.toFixed(4)} (UTC${item.tz >= 0 ? "+" : ""}${item.tz})`;
     }
 
     placeInput.addEventListener("input", () => {
@@ -538,84 +504,125 @@
         suggestionsBox.classList.add("hidden");
         return;
       }
-
+      coordInfo.textContent = "Searching...";
       searchTimer = setTimeout(async () => {
         const items = await lookupPlace(q);
         if (!items.length) {
           suggestionsBox.classList.add("hidden");
+          coordInfo.textContent = "Place not found — try a nearby major town";
           return;
         }
-
         suggestionsBox.innerHTML = items.map(item =>
           `<div class="suggestion-item" data-lat="${item.lat}" data-lon="${item.lon}" data-tz="${item.tz}">${item.label}</div>`
         ).join("");
         suggestionsBox.classList.remove("hidden");
-      }, 200);
+        coordInfo.textContent = "Select a place below or click Generate";
+      }, 150);
     });
 
     suggestionsBox.addEventListener("click", (e) => {
       const el = e.target.closest(".suggestion-item");
       if (!el) return;
-      applyPlace({
-        lat: parseFloat(el.dataset.lat),
-        lon: parseFloat(el.dataset.lon),
-        tz: parseFloat(el.dataset.tz)
-      });
+      applyPlace({ lat: parseFloat(el.dataset.lat), lon: parseFloat(el.dataset.lon), tz: parseFloat(el.dataset.tz) });
       placeInput.value = el.textContent;
       suggestionsBox.classList.add("hidden");
     });
 
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".search-wrap")) suggestionsBox.classList.add("hidden");
-    });
+    function bindAutocomplete(inputId, suggId, coordId, setter) {
+      const inp = document.getElementById(inputId);
+      const box = document.getElementById(suggId);
+      const info = document.getElementById(coordId);
+      let timer = null;
 
-    // Update name live on banner & chart as user types
-    document.getElementById("personName").addEventListener("input", () => {
-      if (currentData) renderAll();
-    });
+      inp.addEventListener("input", () => {
+        clearTimeout(timer);
+        const q = inp.value.trim();
+        if (q.length < 2) return box.classList.add("hidden");
+        info.textContent = "Searching...";
+        timer = setTimeout(async () => {
+          const items = await lookupPlace(q);
+          if (!items.length) {
+            box.classList.add("hidden");
+            info.textContent = "Place not found";
+            return;
+          }
+          box.innerHTML = items.map(it =>
+            `<div class="suggestion-item" data-lat="${it.lat}" data-lon="${it.lon}" data-tz="${it.tz}">${it.label}</div>`
+          ).join("");
+          box.classList.remove("hidden");
+        }, 150);
+      });
 
-    // --- Print Handler ---
-    function handlePrint() {
-      const aiReadingEmpty = document.getElementById("aiReadingBox").classList.contains("hidden");
-      const askEmpty = document.getElementById("askBox").classList.contains("hidden");
-      const aiPanel = document.getElementById("aiPanel");
-      if (aiReadingEmpty && askEmpty) aiPanel.classList.add("no-print");
-      else aiPanel.classList.remove("no-print");
-      window.print();
+      box.addEventListener("click", (e) => {
+        const el = e.target.closest(".suggestion-item");
+        if (!el) return;
+        const obj = { lat: parseFloat(el.dataset.lat), lon: parseFloat(el.dataset.lon), tz: parseFloat(el.dataset.tz) };
+        setter(obj);
+        inp.value = el.textContent;
+        info.textContent = `${obj.lat.toFixed(4)}, ${obj.lon.toFixed(4)} (UTC${obj.tz >= 0 ? "+" : ""}${obj.tz})`;
+        box.classList.add("hidden");
+      });
     }
-    document.getElementById("btnPrintTop").onclick = handlePrint;
-    document.getElementById("btnPrintBanner").onclick = handlePrint;
 
-    // --- Language Switcher ---
+    bindAutocomplete("groomPlace", "groomSuggestions", "groomCoord", v => groomPlaceObj = v);
+    bindAutocomplete("bridePlace", "brideSuggestions", "brideCoord", v => bridePlaceObj = v);
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrap")) {
+        document.querySelectorAll(".suggestions").forEach(b => b.classList.add("hidden"));
+      }
+    });
+
+    document.getElementById("tabSingle").onclick = () => {
+      document.getElementById("tabSingle").classList.add("active");
+      document.getElementById("tabPorutham").classList.remove("active");
+      document.getElementById("singleSection").classList.remove("hidden");
+      document.getElementById("poruthamSection").classList.add("hidden");
+    };
+
+    document.getElementById("tabPorutham").onclick = () => {
+      document.getElementById("tabPorutham").classList.add("active");
+      document.getElementById("tabSingle").classList.remove("active");
+      document.getElementById("poruthamSection").classList.remove("hidden");
+      document.getElementById("singleSection").classList.add("hidden");
+    };
+
+    document.getElementById("poruthamMode").addEventListener("change", (e) => {
+      const isGeneral = e.target.value === "general";
+      document.getElementById("generalContextWrap").classList.toggle("hidden", !isGeneral);
+      document.getElementById("groomHeading").textContent = isGeneral ? "👤 Person 1 (ഒന്നാമത്തെ വ്യക്തി)" : "👨 Groom Details (വരൻ)";
+      document.getElementById("brideHeading").textContent = isGeneral ? "👤 Person 2 (രണ്ടാമത്തെ വ്യക്തി)" : "👩 Bride Details (വധു)";
+      document.getElementById("btnPorutham").textContent = isGeneral
+        ? "Check General Porutham (പൊതുവായ പൊരുത്തം പരിശോധിക്കുക)"
+        : "Check 10-Point Porutham (പൊരുത്തം പരിശോധിക്കുക)";
+    });
+
+    document.getElementById("personName").addEventListener("input", () => {
+      if (currentData && !document.getElementById("results").classList.contains("hidden")) renderAll();
+    });
+
+    document.getElementById("btnPrintTop").onclick = () => window.print();
+    document.getElementById("btnPrintBanner").onclick = () => window.print();
+
     document.getElementById("langToggle").onclick = () => {
       lang = lang === "en" ? "ml" : "en";
       updateStaticLabels();
       if (currentData) renderAll();
+      if (poruthamData) renderPorutham();
     };
 
     function updateStaticLabels() {
       const ml = lang === "ml";
       document.getElementById("appTitle").textContent = ml ? "വേദ ജീവിത പ്രവചനവും ഗ്രഹനിലയും" : "Vedic Life & Kerala Grahanila";
-      document.getElementById("appSubtitle").textContent = ml ? "പരമ്പരാഗത കേരള ജാതകവും ദൈനംദിന ജീവിത ഫലങ്ങളും" : "Traditional South Indian Horoscope & Everyday Life Guidance";
-      document.getElementById("lblName").textContent = ml ? "പേര്" : "Full Name";
-      document.getElementById("personName").placeholder = ml ? "പേര് നൽകുക (ഐച്ഛികം)" : "Enter Name (optional)";
-      document.getElementById("lblDob").textContent = ml ? "ജനന തീയതി" : "Date of Birth";
-      document.getElementById("lblTob").textContent = ml ? "ജനന സമയം" : "Time of Birth";
-      document.getElementById("lblPlace").textContent = ml ? "ജനന സ്ഥലം" : "Birth Place";
-      document.getElementById("placeSearch").placeholder = ml ? "സ്ഥലം തിരയുക..." : "Search city, town, or village...";
       document.getElementById("btnCalc").textContent = ml ? "ഗ്രഹനില തയ്യാറാക്കുക" : "Generate Horoscope";
-      document.getElementById("btnPrintTop").textContent = ml ? "🖨️ പ്രിന്റ് / PDF" : "🖨️ Print / Save PDF";
-      document.getElementById("btnPrintBanner").textContent = ml ? "🖨️ പ്രിന്റ് / PDF" : "🖨️ Print / Save PDF";
       document.getElementById("rashiHeading").textContent = ml ? "🪷 കേരള ഗ്രഹനില (രാശി ചക്രം)" : "🪷 Kerala Grahanila (Rashi Chart)";
       document.getElementById("dashaHeading").textContent = ml ? "⏳ പ്രധാന ജീവിത ഘട്ടങ്ങൾ (ദശാകാലം)" : "⏳ Life Phases Timeline (Vimshottari Dasha)";
       document.getElementById("predHeading").textContent = ml ? "ദൈനംദിന ജീവിത പ്രവചനങ്ങൾ" : "Everyday Life Predictions";
       document.getElementById("aiHeading").textContent = ml ? "✨ വിശദമായ AI വ്യക്തിഗത വായന" : "✨ Personal AI Life Reading (Gemini)";
       document.getElementById("btnAiReading").textContent = ml ? "വിശദമായ പ്രവചനം നേടുക" : "Generate Full Personal Reading";
-      document.getElementById("askInput").placeholder = ml ? "നിങ്ങളുടെ ചോദ്യം ചോദിക്കുക (ഉദാ: വാഹനം വാങ്ങാൻ നല്ല സമയം എപ്പോഴാണ്?)" : "Ask a personal question (e.g., When is a good time to buy a car or change jobs?)";
       document.getElementById("btnAsk").textContent = ml ? "ചോദിക്കുക" : "Ask";
     }
 
-    // --- Chart Calculation & Rendering ---
     async function fetchChart() {
       let typedPlace = placeInput.value.trim();
       if (!placeResolved && typedPlace.length >= 2) {
@@ -654,14 +661,12 @@
       const nameVal = document.getElementById("personName").value.trim();
       const placeVal = document.getElementById("placeSearch").value.trim();
 
-      // Personalized Banner
       document.getElementById("bannerName").textContent = nameVal
         ? (ml ? `${nameVal} — ജാതക ഫലം` : `${nameVal} — Vedic Horoscope`)
         : (ml ? "വ്യക്തിഗത ജാതക ഫലം" : "Personal Vedic Horoscope");
       document.getElementById("bannerMeta").textContent =
         `📅 ${chart.birth.dob}   •   ⏰ ${chart.birth.tob}   •   📍 ${placeVal || "Kerala"}`;
 
-      // Snapshot
       document.getElementById("snapshot").innerHTML = `
         <div class="stat"><small>${ml ? "ജന്മനക്ഷത്രം" : "Birth Star"}</small><strong>${ml ? chart.birth_star.ml : chart.birth_star.en} (${ml ? "പാദം" : "Pada"} ${chart.birth_star.pada})</strong></div>
         <div class="stat"><small>${ml ? "ജന്മരാശി" : "Moon Sign"}</small><strong>${ml ? chart.moon_sign.ml : chart.moon_sign.en}</strong></div>
@@ -669,7 +674,6 @@
         <div class="stat"><small>${ml ? "ഭാഗ്യ നിറവും ദിവസവും" : "Lucky Color & Day"}</small><strong>${ml ? predictions.lucky.color_ml : predictions.lucky.color_en} • ${ml ? predictions.lucky.day_ml : predictions.lucky.day_en}</strong></div>
       `;
 
-      // Grahanila Grid
       const grid = document.getElementById("rashiGrid");
       grid.innerHTML = `
         <div class="cell cell-center">
@@ -689,7 +693,6 @@
         grid.appendChild(div);
       });
 
-      // Dasha Timeline
       document.getElementById("dashaList").innerHTML = chart.dashas.map(d => `
         <div class="dasha-row ${d.is_current ? "active" : ""}">
           <span>${ml ? d.lord_ml : d.lord} (${d.years} ${ml ? "വർഷം" : "yrs"})</span>
@@ -697,7 +700,6 @@
         </div>
       `).join("");
 
-      // 8 Prediction Cards
       document.getElementById("predCards").innerHTML = predictions.cards.map(c => `
         <div class="pred-card">
           <div class="pred-head">
@@ -715,8 +717,93 @@
 
     document.getElementById("btnCalc").onclick = fetchChart;
 
-    // --- Gemini AI Reading & Q&A ---
+    document.getElementById("btnPorutham").onclick = async () => {
+      const gText = document.getElementById("groomPlace").value.trim();
+      const bText = document.getElementById("bridePlace").value.trim();
+      const gHits = await lookupPlace(gText);
+      if (gHits.length) {
+        groomPlaceObj = { lat: gHits[0].lat, lon: gHits[0].lon, tz: gHits[0].tz };
+        document.getElementById("groomCoord").textContent = `${gHits[0].lat.toFixed(4)}, ${gHits[0].lon.toFixed(4)} (UTC+${gHits[0].tz})`;
+      }
+      const bHits = await lookupPlace(bText);
+      if (bHits.length) {
+        bridePlaceObj = { lat: bHits[0].lat, lon: bHits[0].lon, tz: bHits[0].tz };
+        document.getElementById("brideCoord").textContent = `${bHits[0].lat.toFixed(4)}, ${bHits[0].lon.toFixed(4)} (UTC+${bHits[0].tz})`;
+      }
+
+      const res = await fetch("/api/porutham", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang,
+          mode: document.getElementById("poruthamMode").value,
+          context: document.getElementById("generalContext").value,
+          groom: {
+            name: document.getElementById("groomName").value.trim() || "Person 1",
+            dob: document.getElementById("groomDob").value,
+            tob: document.getElementById("groomTob").value,
+            place: gText,
+            ...groomPlaceObj
+          },
+          bride: {
+            name: document.getElementById("brideName").value.trim() || "Person 2",
+            dob: document.getElementById("brideDob").value,
+            tob: document.getElementById("brideTob").value,
+            place: bText,
+            ...bridePlaceObj
+          }
+        })
+      });
+      const json = await res.json();
+      if (!json.ok) return alert("Error: " + json.error);
+      poruthamData = json;
+      renderPorutham();
+    };
+
+    function renderPorutham() {
+      if (!poruthamData) return;
+      const ml = lang === "ml";
+      const { groom_chart, bride_chart, porutham } = poruthamData;
+      const isGeneral = porutham.mode === "general";
+      const gName = document.getElementById("groomName").value.trim() || (isGeneral ? (ml ? "വ്യക്തി 1" : "Person 1") : (ml ? "വരൻ" : "Groom"));
+      const bName = document.getElementById("brideName").value.trim() || (isGeneral ? (ml ? "വ്യക്തി 2" : "Person 2") : (ml ? "വധു" : "Bride"));
+
+      document.getElementById("poruthamResults").classList.remove("hidden");
+      document.getElementById("poruthamVerdict").textContent = ml ? porutham.verdict_ml : porutham.verdict_en;
+      document.getElementById("poruthamSummary").textContent =
+        `${gName} (${ml ? groom_chart.birth_star.ml : groom_chart.birth_star.en})  •  ${bName} (${ml ? bride_chart.birth_star.ml : bride_chart.birth_star.en})  •  Score: ${porutham.total_score} / ${porutham.max_score}`;
+
+      const fourthCard = isGeneral
+        ? `<div class="stat"><small>${ml ? "പ്രായോഗിക നിർദ്ദേശം" : "Practical Guidance"}</small><strong>${ml ? porutham.tip_ml : porutham.tip_en}</strong></div>`
+        : `<div class="stat"><small>${ml ? "ചൊവ്വാ ദോഷ പരിശോധന" : "Kuja Dosha Balance"}</small><strong>${
+            porutham.kuja_dosha.balanced
+              ? (ml ? "സന്തുലിതം (ദോഷസാമ്യം ഉണ്ട്)" : "Balanced (Compatible)")
+              : (ml ? "വ്യത്യാസമുണ്ട് — ജ്യോതിഷ പരിശോധന വേണം" : "Mismatch — Review Recommended")
+          }</strong></div>`;
+
+      document.getElementById("poruthamSnapshot").innerHTML = `
+        <div class="stat"><small>${ml ? "ആദ്യ വ്യക്തിയുടെ നക്ഷത്രവും രാശിയും" : "First Person Star & Rashi"}</small><strong>${ml ? groom_chart.birth_star.ml : groom_chart.birth_star.en} • ${ml ? groom_chart.moon_sign.ml : groom_chart.moon_sign.en}</strong></div>
+        <div class="stat"><small>${ml ? "രണ്ടാമത്തെ വ്യക്തിയുടെ നക്ഷത്രവും രാശിയും" : "Second Person Star & Rashi"}</small><strong>${ml ? bride_chart.birth_star.ml : bride_chart.birth_star.en} • ${ml ? bride_chart.moon_sign.ml : bride_chart.moon_sign.en}</strong></div>
+        <div class="stat"><small>${ml ? "ആകെ പൊരുത്തം" : "Compatibility Score"}</small><strong>${porutham.total_score} / ${porutham.max_score}</strong></div>
+        ${fourthCard}
+      `;
+
+      document.getElementById("poruthamList").innerHTML = porutham.checks.map(c => {
+        const cls = c.points === 1 ? "status-ok" : (c.points === 0.5 ? "status-mid" : "status-bad");
+        return `
+          <div class="porutham-row">
+            <div>
+              <strong>${ml ? c.name_ml : c.name_en}</strong>
+              <div style="font-size:0.84rem; color:var(--muted); margin-top:2px;">${ml ? c.desc_ml : c.desc_en}</div>
+            </div>
+            <span class="status-pill ${cls}">${c.status} (${c.points})</span>
+          </div>
+        `;
+      }).join("");
+    }
+
     document.getElementById("btnAiReading").onclick = async () => {
+      if (!currentData) return alert(lang === "ml" ? "ആദ്യം ഗ്രഹനില തയ്യാറാക്കുക" : "Please generate a horoscope first.");
       const box = document.getElementById("aiReadingBox");
       box.classList.remove("hidden");
       box.textContent = lang === "ml" ? "തയ്യാറാക്കുന്നു..." : "Generating your personal reading...";
@@ -735,6 +822,7 @@
     };
 
     document.getElementById("btnAsk").onclick = async () => {
+      if (!currentData) return alert(lang === "ml" ? "ആദ്യം ഗ്രഹനില തയ്യാറാക്കുക" : "Please generate a horoscope first.");
       const q = document.getElementById("askInput").value.trim();
       if (!q) return;
       const box = document.getElementById("askBox");
@@ -754,7 +842,6 @@
       const json = await res.json();
       box.textContent = json.ok ? json.answer : "Error: " + json.error;
     };
-
   </script>
 </body>
 </html>
