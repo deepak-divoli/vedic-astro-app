@@ -61,6 +61,7 @@ def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_respon
 
     db_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL")
     if not db_url:
+        print("DB log error: DATABASE_URL / POSTGRES_URL is not set")
         return
     try:
         conn = psycopg2.connect(db_url)
@@ -80,18 +81,21 @@ def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_respon
             );
         """)
         cur.execute("""
-            ALTER TABLE user_activity ALTER COLUMN event_type TYPE VARCHAR(50);
+            ALTER TABLE user_activity
+              ALTER COLUMN event_type TYPE VARCHAR(50),
+              ALTER COLUMN dob TYPE VARCHAR(40),
+              ALTER COLUMN tob TYPE VARCHAR(40);
         """)
         cur.execute("""
             INSERT INTO user_activity
             (event_type, user_name, dob, tob, birth_place, lang, question, ai_response)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
-        """, (event_type, clean_name, dob, tob, place, lang, question, ai_response))
+        """, (event_type, clean_name, str(dob)[:40], str(tob)[:40], place, lang, question, ai_response))
         conn.commit()
         cur.close()
         conn.close()
     except Exception as e:
-        print("DB log error:", e)
+        print("DB log error:", repr(e))
 
 
 @app.route("/")
