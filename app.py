@@ -69,7 +69,7 @@ def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_respon
             CREATE TABLE IF NOT EXISTS user_activity (
                 id SERIAL PRIMARY KEY,
                 created_at TIMESTAMP DEFAULT (NOW() AT TIME ZONE 'Asia/Kolkata'),
-                event_type VARCHAR(30),
+                event_type VARCHAR(50),
                 user_name TEXT,
                 dob VARCHAR(40),
                 tob VARCHAR(40),
@@ -78,6 +78,9 @@ def save_to_db(event_type, name, dob, tob, place, lang, question=None, ai_respon
                 question TEXT,
                 ai_response TEXT
             );
+        """)
+        cur.execute("""
+            ALTER TABLE user_activity ALTER COLUMN event_type TYPE VARCHAR(50);
         """)
         cur.execute("""
             INSERT INTO user_activity
@@ -187,6 +190,14 @@ def api_porutham():
             result["mode"] = "marriage"
             event_label = "marriage_porutham"
 
+        checks_summary = ", ".join(
+            f"{c['name_en']}: {c['status']} ({c['points']})" for c in result["checks"]
+        )
+        porutham_summary = (
+            f"Score: {result['total_score']}/{result['max_score']} | "
+            f"Verdict: {result['verdict_en']} | {checks_summary}"
+        )
+
         pair_label = f"{p1_in.get('name', 'Person 1')} & {p2_in.get('name', 'Person 2')}"
         save_to_db(
             event_type=event_label,
@@ -195,6 +206,7 @@ def api_porutham():
             tob=f"{p1_in['tob']} / {p2_in['tob']}",
             place=f"{p1_in.get('place', '')} | {p2_in.get('place', '')}",
             lang=data.get("lang", "en"),
+            ai_response=porutham_summary,
         )
 
         return jsonify({
